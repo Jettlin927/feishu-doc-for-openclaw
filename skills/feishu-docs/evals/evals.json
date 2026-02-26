@@ -1,0 +1,151 @@
+{
+  "skill_name": "feishu-docs",
+  "evals": [
+    {
+      "id": 1,
+      "eval_name": "export-feishu-docx",
+      "prompt": "我有一个飞书文档，URL是 https://xxx.feishu.cn/docx/AbCdEfGh，帮我导出成 Word 格式保存到本地",
+      "expected_output": "使用飞书文档导出 API 创建导出任务，轮询获取结果，下载 docx 文件到本地",
+      "files": [],
+      "assertions": [
+        {
+          "name": "调用导出API",
+          "type": "code",
+          "check": "export_tasks API is called with correct document token"
+        },
+        {
+          "name": "轮询结果",
+          "type": "code",
+          "check": "polling logic for export task result is implemented"
+        },
+        {
+          "name": "下载文件",
+          "type": "code",
+          "check": "download function is called to save the exported file"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "eval_name": "upload-to-feishu",
+      "prompt": "帮我把本地的 report.csv 文件上传到飞书，并发送给 chat_id 为 oc_123456 的群聊",
+      "expected_output": "上传文件到飞书获取 file_key，然后发送文件消息到指定群聊",
+      "files": [
+        "test_files/report.csv"
+      ],
+      "assertions": [
+        {
+          "name": "上传文件",
+          "type": "code",
+          "check": "im/v1/files API is called to upload report.csv"
+        },
+        {
+          "name": "发送消息",
+          "type": "code",
+          "check": "im/v1/messages API is called with file message type"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "eval_name": "import-csv-to-feishu-sheet",
+      "prompt": "帮我把这个 sales_data.xlsx 文件导入到飞书，创建一个新的云表格",
+      "expected_output": "使用导入 API 将 Excel 文件导入为飞书云表格，返回新文档的 token",
+      "files": [
+        "test_files/sales_data.xlsx"
+      ],
+      "assertions": [
+        {
+          "name": "调用导入API",
+          "type": "code",
+          "check": "drive/v1/import_tasks API is called with xlsx file"
+        },
+        {
+          "name": "正确识别类型",
+          "type": "code",
+          "check": "file type is correctly set to 'sheet' for xlsx"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "eval_name": "download-user-file",
+      "prompt": "用户发送了一个图片到飞书机器人，file_key 是 img_abc123，帮我下载下来保存为 received.png",
+      "expected_output": "使用 im/v1/images API 下载图片到本地",
+      "files": [],
+      "assertions": [
+        {
+          "name": "下载图片",
+          "type": "code",
+          "check": "im/v1/images API is called with the file_key"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "eval_name": "convert-and-send",
+      "prompt": "把这个飞书表格 shtcn123456 导出为 CSV，然后上传到另一个群聊 oc_999999",
+      "expected_output": "导出表格为 CSV 格式，然后上传并发送到指定群聊",
+      "files": [],
+      "assertions": [
+        {
+          "name": "导出CSV",
+          "type": "code",
+          "check": "export_tasks API is called with csv format"
+        },
+        {
+          "name": "发送到群聊",
+          "type": "code",
+          "check": "file is uploaded and sent to target chat_id"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "eval_name": "batch-export-docs",
+      "prompt": "我有三个飞书文档要批量导出：docx/doccn111、docx/doccn222、docx/doccn333，全部导出为 PDF",
+      "expected_output": "批量处理三个文档导出任务，并行或串行执行导出",
+      "files": [],
+      "assertions": [
+        {
+          "name": "批量处理",
+          "type": "code",
+          "check": "all three documents are processed"
+        },
+        {
+          "name": "PDF格式",
+          "type": "code",
+          "check": "export format is set to pdf"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "eval_name": "missing-credentials",
+      "prompt": "帮我把这个文档导出到飞书",
+      "expected_output": "询问用户提供飞书应用凭证（App ID 和 App Secret）",
+      "files": [],
+      "assertions": [
+        {
+          "name": "询问凭证",
+          "type": "output",
+          "check": "response asks for App ID and App Secret"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "eval_name": "send-text-message",
+      "prompt": "给飞书群聊 oc_abcdef 发送一条消息：'今天的会议取消'",
+      "expected_output": "使用飞书消息 API 发送文本消息到指定群聊",
+      "files": [],
+      "assertions": [
+        {
+          "name": "发送文本",
+          "type": "code",
+          "check": "im/v1/messages API is called with text message type"
+        }
+      ]
+    }
+  ]
+}
